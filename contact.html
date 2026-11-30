@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Javey Guden Cornelio</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">Javey.dev</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+                <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <h1>Contact</h1>
+            <p>Want to collaborate on a project or connect? Reach out below.</p>
+            <div class="contact-links">
+                <a href="https://github.com/jayve09161-svg" target="_blank" rel="noopener noreferrer" class="contact-btn">GitHub</a>
+                <a href="mailto:your.email@example.com" class="contact-btn">Email Me</a>
+            </div>
+        </section>
+
+        <section id="map-section" class="map-section">
+
+            <h2>Find a Location</h2>
+            <p class="section-subtitle">Use the search, dropdown, or pins to find a location.</p>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+
+                <input
+                    type="text"
+                    id="locationSearch"
+                    placeholder="Search pinned locations..."
+                    autocomplete="off"
+                >
+
+                <button id="clearSearch" type="button">
+                    Clear
+                </button>
+
+                <!-- Search Results -->
+                <div
+                    id="searchResults"
+                    class="search-results"
+                ></div>
+
+            </div>
+
+            <!-- Location Dropdown -->
+            <div class="dropdown-container">
+
+                <label for="locationDropdown">
+                    Select a pinned location:
+                </label>
+
+                <select id="locationDropdown">
+                    <option value="">-- Choose Location --</option>
+                </select>
+
+            </div>
+
+            <!-- Map -->
+            <div id="mymap"></div>
+
+            <!-- Map Controls -->
+            <div class="map-controls">
+
+                <button
+                    id="zoomOutBtn"
+                    type="button"
+                >
+                    Zoom Out
+                </button>
+
+                <button
+                    id="showAllBtn"
+                    type="button"
+                >
+                    Show All Locations
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="map.js"></script>
+
+</body>
+</html>
