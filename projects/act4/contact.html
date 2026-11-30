@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech On-Call | Contact & Booking</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="bootstrap-icons-1.13.2.css" />
+  </head>
+
+  <body>
+    <!-- HEADER & NAVIGATION BAR -->
+    <header class="site-header">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html">Tech On-Call</a>
+        </div>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a href="tel:+639161839664" class="phone-link">
+            <img src="bootstrap-icons-1.13.2/telephone.svg" alt="Phone" />+63
+            916 183 9664
+          </a>
+          <a href="cart.html" class="cart-btn">
+            <img src="bootstrap-icons-1.13.2/cart.svg" alt="Cart" />
+            <span id="cart-count-badge" class="cart-badge">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+    <table border="0" width="100%" cellpadding="0" cellspacing="0">
+      <!-- HERO BANNER -->
+      <tr>
+        <td colspan="3" align="center" class="hero-banner-blue">
+          <h1>Contact & Schedule</h1>
+          <p>Book an On-Site Technician or Reach Out to Us</p>
+        </td>
+      </tr>
+
+      <!-- MAIN CONTENT AREA -->
+      <tr>
+        <td colspan="3" class="main-content-cell">
+          <table width="100%" border="0" cellspacing="15">
+            <tr>
+              <!-- BOOKING FORM -->
+              <td width="60%" valign="top" class="card">
+                <h2 class="section-title">Schedule a Home Visit</h2>
+                <form action="#" method="post">
+                  <p class="form-label">Full Name:</p>
+                  <input
+                    type="text"
+                    placeholder="Enter your name"
+                    class="form-input"
+                  />
+
+                  <p class="form-label">Contact Number / Email:</p>
+                  <input
+                    type="text"
+                    placeholder="Enter phone or email"
+                    class="form-input"
+                  />
+
+                  <p class="form-label">Service Needed:</p>
+                  <select class="form-select">
+                    <option>Hardware Diagnostic & Repair</option>
+                    <option>Laptop Upgrade (SSD / RAM / Battery)</option>
+                    <option>Custom PC Assembly & Thermal Care</option>
+                    <option>OS Setup & Speed Boost</option>
+                    <option>Malware / Virus Removal</option>
+                    <option>Data Backup & Drive Cloning</option>
+                  </select>
+
+                  <p class="form-label">Describe the Issue / Request:</p>
+                  <textarea
+                    rows="4"
+                    placeholder="Briefly describe what your PC or laptop is doing..."
+                    class="form-textarea"
+                  ></textarea>
+
+                  <br />
+                  <button type="submit" class="btn-cyan">Submit Request</button>
+                </form>
+              </td>
+
+              <!-- DIRECT CONTACT INFO -->
+              <td width="40%" valign="top" class="card">
+                <h2 class="section-title">Direct Info</h2>
+
+                <p>
+                  <strong>Service Area:</strong> Local On-Site & In-Home Visits
+                </p>
+                <p>
+                  <strong>Operating Hours:</strong> Monday – Saturday (8:00 AM –
+                  6:00 PM)
+                </p>
+                <p><strong>Direct Line:</strong> +63 900 000 0000</p>
+                <p><strong>Email Support:</strong> support@techoncall.com</p>
+
+                <h3 class="mb-10">Our Location Base</h3>
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 8px;
+                    overflow: hidden;
+                    border: 1px solid #334155;
+                    margin-bottom: 15px;
+                  "
+                >
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3608.0459019279965!2d124.90191089063852!3d8.375682586657586!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32ffbfb17c08a4c5%3A0x50c5ede6d62aa134!2sJAPH%20FUEL%20REFILLING%20STATION!5e1!3m2!1sen!2sph!4v1791894292267!5m2!1sen!2sph"
+                    width="100%"
+                    height="250"
+                    style="border: 0"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                  >
+                  </iframe>
+                </div>
+
+                <hr class="divider" />
+
+                <h3>Emergency IT Support?</h3>
+                <p class="font-13">
+                  If you are experiencing critical system failures during work
+                  hours, send an urgent request through the booking form with
+                  "URGENT" in the description.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <!-- FOOTER -->
+      <tr height="50" class="footer-row">
+        <td colspan="3" align="center" class="footer-cell">
+          &copy; 2026 Tech On-Call. All rights reserved.
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

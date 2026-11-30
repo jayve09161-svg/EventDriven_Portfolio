@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inquiry Cart | Tech On-Call</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="bootstrap-icons-1.13.2/bootstrap-icons.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html">Tech On-Call</a>
+        </div>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a href="tel:+639161839664" class="phone-link">
+            <img src="bootstrap-icons-1.13.2/telephone.svg" alt="Phone" />+63
+            916 183 9664
+          </a>
+          <a href="cart.html" class="cart-btn">
+            <img src="bootstrap-icons-1.13.2/cart.svg" alt="Cart" />
+            <span id="cart-count-badge" class="cart-badge">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Master Table Wrapper -->
+    <table border="0" width="100%" cellpadding="0" cellspacing="0">
+      <!-- Hero Banner Row -->
+      <tr>
+        <td colspan="3" align="center" class="hero-banner-blue">
+          <h1>Your Inquiry Cart</h1>
+          <p>
+            Review your selected hardware parts and request a quote or on-site
+            installation
+          </p>
+        </td>
+      </tr>
+
+      <!-- Main Content Area Row -->
+      <tr>
+        <td colspan="3" class="main-content-cell">
+          <div class="catalog-card" style="max-width: 800px; margin: 40px auto">
+            <div class="cart-modal-body" style="padding: 20px">
+              <div id="cart-items-container" class="cart-items-list">
+                <!-- Cart items populated by script.js -->
+              </div>
+
+              <div class="service-addon-box" style="margin-top: 20px">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="installation-addon-checkbox" />
+                  <span class="checkmark"></span>
+                  <span class="addon-text">
+                    <strong>Add Tech On-Call On-Site Installation</strong>
+                    (+₱350)
+                    <small
+                      >Includes expert hardware mounting, cable management, and
+                      driver setup</small
+                    >
+                  </span>
+                </label>
+              </div>
+
+              <div class="cart-summary-box" style="margin-top: 20px">
+                <div class="summary-row">
+                  <span>Parts Subtotal:</span>
+                  <span id="cart-subtotal">₱0</span>
+                </div>
+                <div class="summary-row" id="installation-fee-row">
+                  <span>Service Installation:</span>
+                  <span id="cart-installation-fee">₱0</span>
+                </div>
+                <div class="summary-row total-row">
+                  <span>Estimated Total:</span>
+                  <span id="cart-total">₱0</span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="cart-modal-footer"
+              style="padding: 20px; display: flex; gap: 10px; flex-wrap: wrap"
+            >
+              <button id="whatsapp-inquire-btn" class="btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp
+              </button>
+              <button id="messenger-inquire-btn" class="btn-messenger">
+                <i class="fa-brands fa-facebook-messenger"></i> Inquire via
+                Messenger
+              </button>
+              <button id="email-inquire-btn" class="btn-email">
+                <i class="fa-solid fa-envelope"></i> Inquire via Email
+              </button>
+              <button id="copy-inquire-btn" class="btn-copy">
+                <i class="fa-regular fa-copy"></i> Copy Order Summary
+              </button>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr height="50" class="footer-row">
+        <td colspan="3" align="center" class="footer-cell">
+          &copy; 2026 Tech On-Call. All rights reserved.
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

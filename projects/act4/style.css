@@ -1,0 +1,1093 @@
+/* ==========================================================================
+   GROUP LABELS USED IN THIS FILE
+   [BASE]        reset and page background
+   [HEADER]      top navigation bar, phone link, cart button
+   [HERO]        blue title banner
+   [LAYOUT]      page spacing
+   [TYPOGRAPHY]  headings and intro text
+   [CARDS]       dark content boxes
+   [BUTTONS]     all buttons
+   [FORMS]       inputs, dropdowns, search box
+   [SERVICES]    services page
+   [PRODUCTS]    products page
+   [CART]        cart page
+   [UTILITY]     small helper classes
+   [FOOTER]      bottom copyright bar
+   [RESPONSIVE]  mobile adjustments
+   ========================================================================== */
+
+
+/* [HERO] blue gradient banner at the top of every page */
+.hero-banner-blue {
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  padding: 50px 20px;
+  text-align: center;
+}
+
+/* [HERO] banner title */
+.hero-banner-blue h1 {
+  color: #FFFFFF;
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.5px;
+}
+
+/* [HERO] banner subtitle */
+.hero-banner-blue p {
+  color: #E0F2FE;
+  font-size: 18px;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* [LAYOUT] spacing around the main content area */
+.main-content-cell {
+  padding: 40px 20px;
+}
+
+/* [TYPOGRAPHY] all headings and bold text are white */
+h1, h2, h3, h4, h5, h6, strong, b {
+  color: #FFFFFF;
+}
+
+/* [TYPOGRAPHY] cyan heading with underline (About, Contact) */
+.section-title {
+  color: #38BDF8;
+  border-bottom: 2px solid #334155;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* [TYPOGRAPHY] big intro heading on the home page */
+.hero-title {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: #FFFFFF;
+}
+
+/* [TYPOGRAPHY] gray intro text under the heading */
+.hero-subtitle {
+  color: #94A3B8;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+/* [CARDS] dark rounded box */
+.card {
+  background-color: #1E293B;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 20px;
+  color: #FFFFFF;
+}
+
+/* [CARDS] headings inside a card */
+.card h2, .card h3 {
+  margin-top: 0;
+  color: #FFFFFF;
+}
+
+/* [CARDS] paragraph text inside a card */
+.card p {
+  color: #94A3B8;
+  margin-bottom: 0;
+}
+
+/* [CARDS] centered call-to-action box (Services page) */
+.cta-card {
+  text-align: center;
+  padding: 30px;
+}
+
+/* [FORMS] label text above each field (Contact page) */
+.form-label {
+  margin-bottom: 5px;
+  color: #FFFFFF;
+}
+
+/* [FORMS] dropdown width. NOTE: overridden by the 95% rule further down, so this has no effect */
+.form-select {
+  width: 98%;
+}
+
+/* [UTILITY] bottom spacing */
+.mb-20 { margin-bottom: 20px; }
+.mb-30 { margin-bottom: 30px; }
+
+/* [UTILITY] line height */
+.lh-18 { line-height: 1.8; }
+
+/* [UTILITY] small text */
+.font-13 { font-size: 13px; }
+
+/* [UTILITY] horizontal line color and spacing */
+.divider { border-color: #334155; margin: 20px 0; }
+
+/* [UTILITY] rounded image corners */
+.rounded-img { border-radius: 6px; }
+
+/* [FOOTER] bottom copyright bar background */
+.footer-row {
+  background-color: #090D16;
+}
+
+/* [FOOTER] copyright text */
+.footer-cell {
+  color: #64748B;
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Tech On-Call Main Catalog Stylesheet
+   ========================================================================== */
+
+/* [BASE] reset: removes default spacing and sets the font for every element */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* [BASE] page background and text color */
+body {
+  background-color: #0F172A; /* Deep Navy Background */
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* [HEADER] white sticky bar at the top */
+.site-header {
+  background-color: #ffffff;
+  color: #111827;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* [HEADER] inner wrapper that spaces logo, menu and actions */
+.nav-container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* [HEADER] logo text */
+.logo a {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+/* [HEADER] menu list laid out in a row */
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+}
+
+/* [HEADER] menu links */
+.main-nav a {
+  text-decoration: none;
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+  padding: 6px 0;
+}
+
+/* [HEADER] menu link hover */
+.main-nav a:hover {
+  color: #0EA5E9;
+}
+
+/* [HEADER] current page link (needs class="active" in the HTML) */
+.main-nav a.active {
+  color: #0EA5E9;
+  border-bottom: 2px solid #0EA5E9;
+}
+
+/* [HEADER] right side container: phone + cart */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* [HEADER] item-count bubble on the cart button */
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background-color: #0EA5E9;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 2px 6px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* [CARDS] large container for the product catalog and the cart */
+.catalog-card {
+  background-color: #1E293B; /* Dark Steel Container */
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* [PRODUCTS] "Filter Hardware & Components" heading */
+.filter-header h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* [PRODUCTS] row holding the search box and dropdowns */
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+/* [PRODUCTS] search box wrapper (icon sits inside it) */
+.search-input-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 280px;
+}
+
+/* [PRODUCTS] magnifying glass icon inside the search box */
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+}
+
+/* [FORMS] shared dark style for every input, dropdown and textarea */
+.form-input, .form-select, .form-textarea,
+.filter-dropdown, .search-input-wrapper input {
+  background: #0F172A;
+  border: 1px solid #334155;
+  color: #fff;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* [FORMS] cyan border when a field is selected */
+.form-input:focus, .form-select:focus, .form-textarea:focus,
+.filter-dropdown:focus, .search-input-wrapper input:focus {
+  border-color: #0EA5E9;
+}
+
+/* [FORMS] Contact page fields: size and spacing */
+.form-input, .form-select, .form-textarea {
+  width: 95%;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+/* [FORMS] Products page filter dropdowns */
+.filter-dropdown {
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  min-width: 180px;
+}
+
+/* [FORMS] Products page search input (extra left padding for the icon) */
+.search-input-wrapper input {
+  width: 100%;
+  padding: 10px 14px 10px 40px;
+  font-size: 0.92rem;
+}
+
+/* [PRODUCTS] "Need installation?" banner */
+.service-banner {
+  background: linear-gradient(90deg, #1e293b 0%, #1e3a8a 100%);
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+/* [PRODUCTS] banner emoji */
+.service-banner-icon {
+  font-size: 1.5rem;
+}
+
+/* [PRODUCTS] banner text */
+.service-banner-text {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* [PRODUCTS] banner bold line */
+.service-banner-text strong {
+  color: #60a5fa;
+  display: block;
+}
+
+/* [PRODUCTS] table wrapper (scrolls sideways on small screens) */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* [PRODUCTS] product table */
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+/* [PRODUCTS] table header cells */
+.products-table th {
+  background-color: #0F172A;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 14px 18px;
+  border-bottom: 2px solid #334155;
+}
+
+/* [PRODUCTS] table body cells */
+.products-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid #334155;
+  font-size: 0.93rem;
+  vertical-align: middle;
+}
+
+/* [PRODUCTS] row highlight on hover (body rows only) */
+.products-table tbody tr:hover {
+  background-color: #273449;
+}
+
+/* [PRODUCTS] product name */
+.product-name-cell strong {
+  color: #ffffff;
+  display: block;
+  font-size: 0.98rem;
+}
+
+/* [PRODUCTS] small label under the product name */
+.product-tag {
+  display: inline-block;
+  background-color: #1e3a8a;
+  color: #93c5fd;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* [PRODUCTS] price text */
+.price-text {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+/* [BUTTONS] main blue buttons ("Schedule Visit" and product "Inquire") */
+.btn-cyan, .btn-inquire {
+  background: #0EA5E9;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* [BUTTONS] size of the "Schedule Visit" button */
+.btn-cyan {
+  padding: 12px 24px;
+}
+
+/* [BUTTONS] size of the product "Inquire" button */
+.btn-inquire {
+  padding: 8px 18px;
+  font-size: 0.88rem;
+}
+
+/* [BUTTONS] hover color for the blue buttons */
+.btn-cyan:hover, .btn-inquire:hover {
+  background: #0284C7;
+}
+
+/* [UTILITY] center text */
+.text-center {
+  text-align: center;
+}
+
+/* [PRODUCTS] "No matching hardware found" message */
+.no-results-message {
+  text-align: center;
+  padding: 48px 20px;
+  color: #64748b;
+}
+
+/* [PRODUCTS] icon inside the "no results" message */
+.no-results-message i {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+/* [UTILITY] hides an element (script.js adds/removes this class) */
+.hidden {
+  display: none !important;
+}
+
+/* [CART] padding around the cart items area */
+.cart-modal-body {
+  padding: 24px;
+}
+
+/* [CART] one product line in the cart */
+.cart-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #334155;
+}
+
+/* [CART] product name in the cart */
+.cart-item-info h4 {
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+/* [CART] product price in the cart */
+.cart-item-info span {
+  font-size: 0.82rem;
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+/* [CART] remove (trash) button */
+.cart-item-remove {
+  color: #ef4444;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+/* [CART] box around the "Add installation" checkbox */
+.service-addon-box {
+  background-color: #0F172A;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 20px 0;
+}
+
+/* [CART] small description under the installation checkbox */
+.addon-text small {
+  display: block;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* [CART] subtotal / installation / total box */
+.cart-summary-box {
+  background-color: #0F172A;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+/* [CART] one line in the summary (label on the left, price on the right) */
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* [CART] the "Estimated Total" line */
+.total-row {
+  border-top: 1px solid #334155;
+  padding-top: 10px;
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+/* [CART] total price in cyan */
+.total-row span:last-child {
+  color: #38bdf8;
+}
+
+/* [CART] area holding the WhatsApp / Messenger / Email / Copy buttons */
+.cart-modal-footer {
+  padding: 20px 24px;
+  background-color: #0F172A;
+  border-top: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* [BUTTONS] cart page buttons: shared style */
+.btn-whatsapp, .btn-messenger, .btn-email, .btn-copy {
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* [BUTTONS] cart page buttons: one color each */
+.btn-whatsapp  { background: #22c55e; }
+.btn-messenger { background: #0EA5E9; }
+.btn-email     { background: #f97316; }
+.btn-copy      { background: #334155; }
+
+/* [RESPONSIVE] tablets and phones (screens up to 768px wide) */
+@media (max-width: 768px) {
+  .site-header {
+    height: auto;
+    padding: 12px 0;
+  }
+  .nav-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .main-nav ul {
+    gap: 16px;
+  }
+  .hero-banner-blue h1 {
+    font-size: 1.75rem;
+  }
+  .filter-controls {
+    flex-direction: column;
+  }
+  .filter-dropdown, .search-input-wrapper {
+    width: 100%;
+  }
+}
+
+/* [BASE] smooth fade when moving between pages */
+@view-transition {
+  navigation: auto;
+}
+
+/* [HEADER] phone number link */
+.phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* distance between icon and text */
+  text-decoration: none;
+  color: #0264f6;
+  font-weight: bold;
+  font-size: 0.92rem;
+}
+
+/* [HEADER] phone link hover */
+.phone-link:hover {
+  color: #00d4ff;
+}
+
+/* [HEADER] phone icon (black SVG turned cyan with a filter) */
+.phone-link img {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  filter: invert(65%) sepia(85%) saturate(1800%) hue-rotate(155deg) brightness(100%) contrast(105%);
+}
+
+/* [HEADER] cart button (badge is positioned on its corner) */
+.cart-btn {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #475569;
+  font-size: 1.1rem;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* [SERVICES] responsive grid holding the 6 service cards */
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  max-width: 1150px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+
+/* [SERVICES] one service card */
+.service-card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* [SERVICES] card lifts and glows on hover */
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+  box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.2);
+}
+
+/* [SERVICES] photo area at the top of each card */
+.service-img {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid #1f2937;
+}
+
+/* [SERVICES] photo for each card: change the filenames here */
+.service-img-1 { background-image: url('images/service (7).jpg'); }
+.service-img-2 { background-image: url('images/service (1).jpg'); }
+.service-img-3 { background-image: url('images/service (10).jpg'); }
+.service-img-4 { background-image: url('images/service (5).jpg'); }
+.service-img-5 { background-image: url('images/service (3).jpg'); }
+.service-img-6 { background-image: url('images/service (2).jpg'); }
+
+/* [SERVICES] text area under the photo */
+.service-info {
+  padding: 1.5rem;
+}
+
+/* [SERVICES] service title */
+.service-info h3 {
+  color: #ffffff;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* [SERVICES] service description */
+.service-info p {
+  color: #9ca3af;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* [RESPONSIVE] small phones (up to 640px): services grid becomes one column */
+@media (max-width: 640px) {
+  .services-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* [UTILITY] bottom spacing (10px) */
+.mb-10 { margin-bottom: 10px; }
+
+/* [CART] "Add installation" checkbox row */
+.checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* [CARDS] keeps section titles cyan inside cards (beats .card h2 above) */
+.card .section-title {
+  color: #38BDF8;
+}
+/* ==========================================================================
+   HOME PAGE ADDITIONS
+   ========================================================================== */
+
+/* [HERO] row of quick-contact buttons under the intro text */
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* [BUTTONS] green WhatsApp link button and outlined "Browse Parts" button */
+.btn-green,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-green { background: #22c55e; color: #fff; }
+.btn-green:hover { background: #16a34a; }
+
+.btn-outline {
+  background: transparent;
+  color: #38BDF8;
+  border: 2px solid #38BDF8;
+}
+.btn-outline:hover { background: #38BDF8; color: #0F172A; }
+
+/* [ICONS] recolor black SVG icons: white, or cyan */
+.icon-white { width: 18px; height: 18px; filter: brightness(0) invert(1); }
+.icon-cyan {
+  width: 20px;
+  height: 20px;
+  filter: invert(65%) sepia(85%) saturate(1800%) hue-rotate(155deg) brightness(100%) contrast(105%);
+}
+
+/* [HOME] trust strip: row of badges under the hero */
+.trust-strip {
+  background-color: #1E293B;
+  border-bottom: 1px solid #334155;
+  padding: 16px 20px;
+}
+
+.trust-list {
+  max-width: 1150px;
+  margin: 0 auto;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #E2E8F0;
+}
+
+/* [HOME] shared section wrapper and heading row (Popular Parts, Reviews) */
+.home-section {
+  padding: 0 15px; /* lines up with the cards that use cellspacing="15" */
+  margin-bottom: 30px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 2px solid #334155;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.section-head h2 { color: #38BDF8; }
+
+.section-link {
+  color: #38BDF8;
+  font-weight: 600;
+  text-decoration: none;
+}
+.section-link:hover { color: #0EA5E9; text-decoration: underline; }
+
+/* [HOME] popular parts: responsive grid of product cards */
+.parts-grid,
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.part-card,
+.review-card {
+  background-color: #1E293B;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.part-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.part-card h3 { font-size: 1rem; }
+.part-spec { color: #94A3B8; font-size: 0.85rem; }
+
+.part-price {
+  color: #38BDF8;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-top: auto; /* pushes price and button to the bottom of every card */
+}
+
+/* [HOME] customer reviews */
+.reviews-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+.review-text {
+  color: #CBD5E1;
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.review-name { font-weight: 700; }
+.review-meta { color: #94A3B8; font-size: 0.8rem; }
+/* [HOME] popular parts: product photo at the top of each card */
+.part-card { overflow: hidden; } /* rounds the photo's top corners */
+
+.part-img {
+  width: calc(100% + 36px);      /* stretches over the card's 18px padding */
+  margin: -18px -18px 6px;
+  height: 180px;
+  background-color: #fff;        /* white backdrop for product photos */
+  background-size: contain;      /* shows the whole product, nothing cropped */
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Photo for each card: change the filenames here */
+.part-img-1 { background-image: url('images/shopping.jpg'); }
+.part-img-2 { background-image: url('images/shopping2.jpg'); }
+.part-img-3 { background-image: url('images/shopping3.jpg'); }
+.part-img-4 { background-image: url('images/shopping4.jpg'); }
+/* [PRODUCTS] smooth scrolling when jumping between categories */
+html { scroll-behavior: smooth; }
+
+/* [PRODUCTS] row of category jump buttons */
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+  scroll-margin-top: 85px;
+}
+
+.category-chip {
+  padding: 6px 14px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  color: #94A3B8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+.category-chip:hover { color: #38BDF8; border-color: #38BDF8; }
+
+/* [PRODUCTS] one category block */
+.category-section {
+  margin-bottom: 36px;
+  scroll-margin-top: 85px;
+}
+
+.category-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #38BDF8;
+  font-size: 1.2rem;
+  border-bottom: 2px solid #334155;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.category-count {
+  color: #94A3B8;
+  font-size: 0.8rem;
+  font-weight: 400;
+  margin-left: 6px;
+}
+/* [HOME] popular services: undo the Services page spacing */
+.home-section .services-container {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+/* [HOME] featured projects: photo area at the top of each card */
+.project-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Photo for each project card: change the filenames here */
+.project-img-1 { background-image: url('images/prod5.jpg'); }
+.project-img-2 { background-image: url('images/prod2.jpg'); }
+.project-img-3 { background-image: url('images/prod3.jpg'); }
+/* How It Works Section Styling */
+.home-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-head h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #ffffff;
+  margin-bottom: 40px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.step-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 28px 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-card:hover {
+  transform: translateY(-6px);
+  border-color: #007bff;
+  box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.step-num {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #007bff;
+  background: rgba(0, 123, 255, 0.15);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.step-card h3 {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.step-card p {
+  font-size: 0.95rem;
+  color: #a0aec0;
+  line-height: 1.6;
+  margin: 0;
+}
+/* [ABOUT] founder photo */
+.founder-img {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 15px;
+  border-radius: 10px;
+  border: 2px solid #0EA5E9;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Photo for the founder: change the filename here */
+.founder-img-1 { background-image: url('images/profile6.jpg'); }
+
+/* [ABOUT] team member photos */
+.team-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Photo for each team member: change the filenames here */
+.team-img-1 { background-image: url('images/profile (4).jpg'); }
+.team-img-2 { background-image: url('images/profile.jpg'); }
+.team-img-3 { background-image: url('images/profile (3).jpg'); }
+.team-img-4 { background-image: url('images/profile7.jpg'); }
+.team-img-5 { background-image: url('images/profile (1).jpg'); }
+/* [RESPONSIVE] phones and small tablets: stack the layout tables */
+@media (max-width: 768px) {
+
+  /* stack the page-level table and the layout tables inside it */
+  body > table,
+  body > table > tbody,
+  body > table > tbody > tr,
+  body > table > tbody > tr > td,
+  .main-content-cell > table,
+  .main-content-cell > table > tbody,
+  .main-content-cell > table > tbody > tr,
+  .main-content-cell > table > tbody > tr > td {
+    display: block;
+    width: 100%;
+  }
+
+  .main-content-cell > table > tbody > tr > td {
+    margin-bottom: 15px;
+  }
+
+  /* header */
+  .site-header { position: static; }
+  .main-nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+  }
+
+  /* spacing */
+  .hero-banner-blue { padding: 36px 16px; }
+  .main-content-cell { padding: 24px 12px; }
+  .home-section { padding: 30px 0; }
+  .section-head h2 { font-size: 1.6rem; margin-bottom: 10px; }
+  .catalog-card { padding: 16px; }
+  .products-table th,
+  .products-table td { padding: 10px 12px; }
+
+  /* forms and photos */
+  .form-input, .form-select, .form-textarea { width: 100%; }
+  .team-img { max-width: 220px; margin: 0 auto 10px; }
+}
