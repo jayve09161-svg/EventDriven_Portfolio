@@ -18,21 +18,64 @@
         </ul>
     </nav>
 
-    <main class="container">
-        <!-- paste the about section from index.html here -->
-          <section class="about-section">
-            <h1>About Me &amp; Tech Stack</h1>
-            <p class="about-text">
-                Developer based in Manolo Fortich, Bukidnon, building web apps, Java desktop tools, and interactive 2D games.
-            </p>
-            <div class="skills-list">
-                <span class="skill-tag">HTML5 & CSS3</span>
-                <span class="skill-tag">JavaScript & LeafletJS</span>
-                <span class="skill-tag">Java (OOP & Swing)</span>
-                <span class="skill-tag">C# & Unity 2D</span>
-                <span class="skill-tag">Git & GitHub</span>
+    <main class="container about-page">
+        <section class="about-profile" aria-labelledby="aboutTitle">
+            <div class="about-avatar" aria-hidden="true">JGC</div>
+            <div class="about-profile-copy">
+                <p class="about-eyebrow">PERSONAL PORTFOLIO</p>
+                <h1 id="aboutTitle">Hi, I'm Javey</h1>
+                <p class="about-intro">
+                    Developer based in Manolo Fortich, Bukidnon, focused on web apps and Java desktop tools.
+                </p>
             </div>
         </section>
+
+        <div class="about-details-grid">
+            <section class="about-detail-card" aria-labelledby="educationTitle">
+                <p class="about-card-label">01 / EDUCATION</p>
+                <h2 id="educationTitle">Education</h2>
+                <div class="education-list">
+                    <div class="education-item">
+                        <span class="education-marker" aria-hidden="true"></span>
+                        <div>
+                            <h3>Dalirig National High School (DNHS)</h3>
+                            <p>High school graduate</p>
+                        </div>
+                    </div>
+                    <div class="education-item">
+                        <span class="education-marker" aria-hidden="true"></span>
+                        <div>
+                            <h3>Dalirig Elementary School</h3>
+                            <p>Attended</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-detail-card" aria-labelledby="skillsTitle">
+                <p class="about-card-label">02 / TOOLKIT</p>
+                <h2 id="skillsTitle">Skills</h2>
+                <div class="skills-list">
+                    <span class="skill-tag">HTML5 &amp; CSS3</span>
+                    <span class="skill-tag">JavaScript &amp; LeafletJS</span>
+                    <span class="skill-tag">Java (OOP &amp; Swing)</span>
+                    <span class="skill-tag">C# &amp; Unity</span>
+                    <span class="skill-tag">Git &amp; GitHub</span>
+                </div>
+            </section>
+
+            <section class="about-detail-card" aria-labelledby="hobbiesTitle">
+                <p class="about-card-label">03 / OFF THE CLOCK</p>
+                <h2 id="hobbiesTitle">Hobbies &amp; Interests</h2>
+                <div class="hobby-list">
+                    <span class="hobby-tag">Watching anime</span>
+                    <span class="hobby-tag">Reading manga &amp; manhwa</span>
+                    <span class="hobby-tag">Playing RPG games</span>
+                    <span class="hobby-tag">Casual chess</span>
+                    <span class="hobby-tag">Anime and chill music</span>
+                </div>
+            </section>
+        </div>
     </main>
 
 </body>

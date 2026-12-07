@@ -183,6 +183,17 @@ const locations = [
         zoom: 18,
         color: "#9333ea",
         type: "other"
+    },
+
+    {
+        id: "16",
+        name: "Manolo Fortich Fire Station",
+        description: "Fire station in Manolo Fortich.",
+        lat: 8.369341529394616,
+        lng: 124.86794432521464,
+        zoom: 18,
+        color: "#be123c",
+        type: "fire_station"
     }
 
 ];
