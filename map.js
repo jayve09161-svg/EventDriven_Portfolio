@@ -27,6 +27,7 @@ const locations = [
         lat: 8.3601644,
         lng: 124.8683384,
         zoom: 18,
+        color: "#16a34a",
         type: "school"
     },
 
@@ -37,6 +38,7 @@ const locations = [
         lat: 8.3674375,
         lng: 124.8654375,
         zoom: 18,
+        color: "#dc2626",
         type: "restaurant"
     },
 
@@ -47,7 +49,140 @@ const locations = [
         lat: 8.368593888447721,
         lng: 124.86579096119075,
         zoom: 18,
+        color: "#2563eb",
         type: "church"
+    },
+
+    {
+        id: "4",
+        name: "home",
+        description: "Cornelio's home.",
+        lat: 8.372851,
+        lng: 124.901774,
+        zoom: 18,
+        color: "#7c3aed",
+        type: "other"
+    },
+
+    {
+        id: "5",
+        name: "7-Eleven",
+        description: "Convenience store.",
+        lat: 8.374807,
+        lng: 124.901745,
+        zoom: 18,
+        color: "#f59e0b",
+        type: "other"
+    },
+
+    {
+        id: "6",
+        name: "Dalirig National High School",
+        description: "High school in Dalirig.",
+        lat: 8.379733,
+        lng: 124.904644,
+        zoom: 18,
+        color: "#059669",
+        type: "school"
+    },
+
+    {
+        id: "7",
+        name: "VERTX Computer Shop",
+        description: "Computer shop.",
+        lat: 8.361331,
+        lng: 124.865608,
+        zoom: 18,
+        color: "#0891b2",
+        type: "other"
+    },
+
+    {
+        id: "8",
+        name: "Manolo Fortich Public Transport Terminal",
+        description: "Public transport terminal in Manolo Fortich.",
+        lat: 8.366257,
+        lng: 124.865148,
+        zoom: 18,
+        color: "#475569",
+        type: "other"
+    },
+
+    {
+        id: "9",
+        name: "Manolo Fortich Public Market",
+        description: "Public market in Manolo Fortich.",
+        lat: 8.36556226832365,
+        lng: 124.86528987989686,
+        zoom: 18,
+        color: "#ea580c",
+        type: "other"
+    },
+
+    {
+        id: "10",
+        name: "Prince Hypermart - Manolo Fortich",
+        description: "Hypermarket in Manolo Fortich.",
+        lat: 8.36703121442463,
+        lng: 124.8671842173374,
+        zoom: 18,
+        color: "#db2777",
+        type: "other"
+    },
+
+    {
+        id: "11",
+        name: "Manolo Fortich Gymnasium",
+        description: "Gymnasium in Manolo Fortich.",
+        lat: 8.368389404524716,
+        lng: 124.86678554591009,
+        zoom: 18,
+        color: "#ca8a04",
+        type: "other"
+    },
+
+    {
+        id: "12",
+        name: "Land Bank of the Philippines",
+        description: "Land Bank branch in Manolo Fortich.",
+        lat: 8.367439769089765,
+        lng: 124.86422477402566,
+        zoom: 18,
+        color: "#65a30d",
+        type: "other"
+    },
+
+    {
+        id: "13",
+        name: "Manolo Fortich Police Station",
+        description: "Police station in Manolo Fortich.",
+        lat: 8.369440022558301,
+        lng: 124.86806902461848,
+        zoom: 18,
+        color: "#1d4ed8",
+        type: "other"
+    },
+
+    {
+        id: "14",
+        name: "Technical Skills & Development Center",
+        description: "Technical skills and development center.",
+        lat: 8.369577425146138,
+        lng: 124.86921628235186,
+        zoom: 18,
+        color: "#0f766e",
+        type: "other"
+    },
+
+    {
+        id: "15",
+        name: "Manolo Fortich Municipal Hall",
+        description: "Municipal hall in Manolo Fortich.",
+        lat: 8.371734407714097,
+        lng: 124.8565380003431,
+        zoom: 18,
+        color: "#9333ea",
+        type: "other"
     }
 
 ];
@@ -57,32 +192,19 @@ const locations = [
 3. CUSTOM MARKER ICONS
 ======================================== */
 
-// NBSC marker icon
-const nbscIcon = L.divIcon({
-    className: "",
-    html: '<div class="nbsc-marker"></div>',
-    iconSize: [25, 25],
-    iconAnchor: [12, 12],
-    popupAnchor: [0, -12]
-});
+function createLocationIcon(color) {
+    const markerElement = document.createElement("div");
+    markerElement.className = "location-marker";
+    markerElement.style.backgroundColor = color;
 
-// Jollibee marker icon
-const jollibeeIcon = L.divIcon({
-    className: "",
-    html: '<div class="jollibee-marker"></div>',
-    iconSize: [25, 25],
-    iconAnchor: [12, 12],
-    popupAnchor: [0, -12]
-});
-
-// Church marker icon
-const churchIcon = L.divIcon({
-    className: "",
-    html: '<div class="church-marker"></div>',
-    iconSize: [25, 25],
-    iconAnchor: [12, 12],
-    popupAnchor: [0, -12]
-});
+    return L.divIcon({
+        className: "",
+        html: markerElement,
+        iconSize: [25, 25],
+        iconAnchor: [12, 12],
+        popupAnchor: [0, -12]
+    });
+}
 
 
 /* ========================================
@@ -98,24 +220,11 @@ const locationDropdown = document.getElementById("locationDropdown");
 // Create a marker for every location
 locations.forEach(function(location) {
 
-    // Select the appropriate marker icon
-    let selectedIcon;
-
-    if (location.type === "school") {
-        selectedIcon = nbscIcon;
-    } else if (location.type === "restaurant") {
-        selectedIcon = jollibeeIcon;
-    } else if (location.type === "church") {
-        selectedIcon = churchIcon;
-    } else {
-        selectedIcon = nbscIcon;
-    }
-
     // Create marker
     const marker = L.marker(
         [location.lat, location.lng],
         {
-            icon: selectedIcon
+            icon: createLocationIcon(location.color || "#64748b")
         }
     ).addTo(map);
 

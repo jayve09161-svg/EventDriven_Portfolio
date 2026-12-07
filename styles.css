@@ -392,26 +392,7 @@ section h2 {
    CUSTOM MAP MARKERS
 ======================================== */
 
-.nbsc-marker {
-    background-color: #16a34a;
-    border: 3px solid white;
-    border-radius: 50%;
-    width: 25px;
-    height: 25px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-}
-
-.jollibee-marker {
-    background-color: #dc2626;
-    border: 3px solid white;
-    border-radius: 50%;
-    width: 25px;
-    height: 25px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-}
-
-.church-marker {
-    background-color: #2563eb;
+.location-marker {
     border: 3px solid white;
     border-radius: 50%;
     width: 25px;
