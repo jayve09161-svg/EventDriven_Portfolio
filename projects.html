@@ -190,6 +190,21 @@
         </section>
     </main>
 
+    <dialog class="project-preview-dialog" id="projectPreviewDialog" aria-labelledby="projectPreviewTitle">
+        <div class="project-preview-header">
+            <h2 id="projectPreviewTitle">Project preview</h2>
+            <button type="button" class="project-preview-close" id="closeProjectPreview" aria-label="Close preview">&times;</button>
+        </div>
+        <iframe
+            id="projectPreviewFrame"
+            title="Project preview"
+            sandbox="allow-scripts allow-forms allow-modals"
+        ></iframe>
+        <div class="project-preview-footer">
+            <a id="openProjectFullPage" href="#" target="_blank" rel="noopener noreferrer">Open full page</a>
+        </div>
+    </dialog>
+
     <script src="script.js"></script>
 
 </body>

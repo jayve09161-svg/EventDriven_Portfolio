@@ -23,5 +23,48 @@ filterButtons.forEach(function(button) {
         });
 
     });
-
 });
+
+const previewDialog = document.getElementById("projectPreviewDialog");
+const previewFrame = document.getElementById("projectPreviewFrame");
+const previewTitle = document.getElementById("projectPreviewTitle");
+const closePreviewButton = document.getElementById("closeProjectPreview");
+const openFullPageLink = document.getElementById("openProjectFullPage");
+
+if (previewDialog && previewFrame && previewTitle && closePreviewButton && openFullPageLink) {
+    document.addEventListener("click", function(event) {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const projectLink = event.target.closest(".project-card .project-links a");
+        if (!projectLink || typeof previewDialog.showModal !== "function") {
+            return;
+        }
+
+        event.preventDefault();
+
+        const projectCard = projectLink.closest(".project-card");
+        const heading = projectCard && projectCard.querySelector("h3");
+
+        previewTitle.textContent = heading ? heading.textContent : "Project preview";
+        previewFrame.title = previewTitle.textContent;
+        previewFrame.src = projectLink.href;
+        openFullPageLink.href = projectLink.href;
+        previewDialog.showModal();
+    });
+
+    closePreviewButton.addEventListener("click", function() {
+        previewDialog.close();
+    });
+
+    previewDialog.addEventListener("click", function(event) {
+        if (event.target === previewDialog) {
+            previewDialog.close();
+        }
+    });
+
+    previewDialog.addEventListener("close", function() {
+        previewFrame.removeAttribute("src");
+    });
+}
