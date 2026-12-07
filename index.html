@@ -19,24 +19,69 @@
       </ul>
     </nav>
 
-    <!-- Header / Hero -->
-    <header class="header">
-      <h1>Javey Guden Cornelio</h1>
-      <p>BSIT Student &bull; Web &amp; Software Developer</p>
-      <div class="hero-actions">
-        <a href="projects.html" class="hero-btn primary">View Projects</a>
-        <a href="contact.html#map-section" class="hero-btn secondary">Explore Map</a>
+    <header class="header home-hero">
+      <div class="home-hero-inner">
+        <div class="home-hero-copy">
+          <p class="home-eyebrow">BSIT STUDENT &bull; WEB &amp; SOFTWARE DEVELOPER</p>
+          <h1>Hi, I'm Javey</h1>
+          <p class="home-hero-description">
+            I build web apps and Java desktop tools, and I'm growing my skills through hands-on projects.
+          </p>
+          <div class="hero-actions">
+            <a href="projects.html" class="hero-btn primary">Explore My Projects</a>
+            <a href="contact.html#contact" class="hero-btn secondary">Contact Me</a>
+          </div>
+          <div class="home-skill-tags" aria-label="Key skills">
+            <span>HTML &amp; CSS</span>
+            <span>JavaScript</span>
+            <span>Java</span>
+            <span>C#</span>
+          </div>
+        </div>
+
+        <div class="home-profile-frame">
+          <img
+            class="home-profile-photo"
+            src="images/javey-profile-cropped.jpg"
+            alt="Portrait of Javey Guden Cornelio"
+          />
+        </div>
       </div>
     </header>
 
-    <!-- Main Container -->
-    <main class="container">
-        <section class="about-section">
-    <h2>Welcome</h2>
-    <p class="about-text">
-        Hi, I'm Javey. Explore my projects, learn more about me, or find my pinned locations on the map.
-    </p>
-</section>
+    <main class="container home-main">
+      <section class="home-featured-section" aria-label="Featured project">
+        <article class="featured-project-card" aria-labelledby="featuredProjectTitle">
+          <div class="featured-project-preview">
+            <div class="featured-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <p>tech-on-call</p>
+            </div>
+            <iframe
+              src="projects/act4/index.html"
+              title="Preview of the Tech On-Call Website"
+              loading="lazy"
+              sandbox="allow-same-origin"
+              tabindex="-1"
+            ></iframe>
+          </div>
+          <div class="featured-project-content">
+            <p class="featured-project-label">FEATURED PROJECT</p>
+            <h2 id="featuredProjectTitle">Tech On-Call Website</h2>
+            <p>A multi-page IT service site with service, product, and booking pages.</p>
+            <a href="projects.html" class="featured-project-link">View All Projects</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="home-about-card" aria-labelledby="homeAboutTitle">
+        <div>
+          <p class="home-about-label">GET TO KNOW ME</p>
+          <h2 id="homeAboutTitle">Curious by nature. Always learning.</h2>
+          <p>Explore my education, skills, and interests on the About page.</p>
+        </div>
+        <a href="about.html" class="home-about-link">More About Me</a>
+      </section>
     </main>
 
     <!-- Footer -->

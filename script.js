@@ -38,7 +38,11 @@ if (previewDialog && previewFrame && previewTitle && closePreviewButton && openF
         }
 
         const projectLink = event.target.closest(".project-card .project-links a");
-        if (!projectLink || typeof previewDialog.showModal !== "function") {
+        if (
+            !projectLink ||
+            window.location.protocol === "file:" ||
+            typeof previewDialog.showModal !== "function"
+        ) {
             return;
         }
 
