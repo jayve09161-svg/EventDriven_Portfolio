@@ -1,67 +1,147 @@
-.activity-page {
-    width: min(920px, calc(100% - 32px));
-}
+* {
+        box-sizing: border-box;
+      }
 
-.calculator-card {
-    padding: 20px;
-    border: 1px solid #d8dee4;
-    border-radius: 8px;
-    background: #fff;
-}
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background: #f4f6f8;
+        color: #222;
+        font-family: Arial, sans-serif;
+      }
 
-.calculator-fields {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
+      .activity-page {
+        width: min(920px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0;
+      }
 
-.calculator-fields label {
-    display: block;
-    color: #444;
-    font-size: 13px;
-    font-weight: 700;
-}
+      h1 {
+        margin: 0;
+        color: #145c58;
+        font-size: clamp(26px, 5vw, 34px);
+        line-height: 1.15;
+      }
 
-.calculator-fields input {
-    margin-top: 8px;
-}
+      .activity-intro {
+        margin: 10px 0 20px;
+        color: #555;
+        line-height: 1.5;
+      }
 
-.calculator-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 16px;
-}
+      button,
+      input {
+        font: inherit;
+      }
 
-.calculator-results {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 16px;
-}
+      button {
+        min-height: 38px;
+        padding: 9px 15px;
+        border: 0;
+        border-radius: 6px;
+        background: #0f766e;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
 
-.calculator-results p {
-    margin: 0;
-    padding: 12px 14px;
-    border: 1px solid #e0e5e9;
-    border-radius: 6px;
-    background: #f8fafb;
-    color: #444;
-    font-size: 14px;
-    line-height: 1.5;
-}
+      button:hover {
+        background: #115e59;
+      }
 
-.calculator-results p:empty {
-    display: none;
-}
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #14b8a6;
+        outline-offset: 2px;
+      }
 
-@media (max-width: 600px) {
-    .calculator-fields,
-    .calculator-results {
-        grid-template-columns: 1fr;
-    }
+      button[type="reset"] {
+        background: #475569;
+      }
 
-    .calculator-actions button {
-        flex: 1;
-    }
-}
+      button[type="reset"]:hover {
+        background: #334155;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px 11px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #fff;
+        color: #0f172a;
+      }
+
+      .calculator-card {
+        padding: 20px;
+        border: 1px solid #d8dee4;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .calculator-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .calculator-fields label {
+        display: block;
+        color: #444;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .calculator-fields input {
+        margin-top: 8px;
+      }
+
+      .calculator-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .calculator-results {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .calculator-results p {
+        margin: 0;
+        padding: 12px 14px;
+        border: 1px solid #e0e5e9;
+        border-radius: 6px;
+        background: #f8fafb;
+        color: #444;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .calculator-results p:empty {
+        display: none;
+      }
+
+      @media (max-width: 600px) {
+        .activity-page {
+          padding: 20px 0;
+        }
+
+        .calculator-card {
+          padding: 16px;
+        }
+
+        .calculator-fields,
+        .calculator-results {
+          grid-template-columns: 1fr;
+        }
+
+        .calculator-actions button {
+          flex: 1;
+        }
+      }

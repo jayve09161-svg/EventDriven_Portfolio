@@ -4,7 +4,102 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Activity 6 | JavaScript Prompt</title>
-    <link rel="stylesheet" href="activity-base.css">
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background: #f4f6f8;
+        color: #222;
+        font-family: Arial, sans-serif;
+      }
+
+      .activity-page {
+        width: min(760px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0;
+      }
+
+      .activity-card {
+        padding: 24px;
+        border: 1px solid #d8dee4;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      h1 {
+        margin: 0;
+        color: #145c58;
+        font-size: clamp(26px, 5vw, 34px);
+        line-height: 1.15;
+      }
+
+      .activity-intro {
+        margin: 10px 0 20px;
+        color: #555;
+        line-height: 1.5;
+      }
+
+      button {
+        min-height: 38px;
+        padding: 9px 15px;
+        border: 0;
+        border-radius: 6px;
+        background: #0f766e;
+        color: #fff;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #115e59;
+      }
+
+      button:focus-visible {
+        outline: 2px solid #14b8a6;
+        outline-offset: 2px;
+      }
+
+      .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .secondary-button {
+        background: #475569;
+      }
+
+      .secondary-button:hover {
+        background: #334155;
+      }
+
+      .activity-output {
+        margin: 12px 0 0;
+        padding: 11px 12px;
+        border: 1px solid #d8dee4;
+        border-radius: 6px;
+        background: #f8fafb;
+        color: #334155;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 600px) {
+        .activity-page {
+          padding: 20px 0;
+        }
+
+        .activity-card {
+          padding: 20px;
+        }
+      }
+    </style>
     <script>
       function myFunction() {
         let txt;
