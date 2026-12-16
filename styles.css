@@ -551,6 +551,23 @@ section h2 {
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
+.skills-overview-card {
+    grid-column: 1 / -1;
+}
+
+.about-detail-card.skills-overview-card h2 {
+    margin-bottom: 8px;
+    color: #1e293b;
+    font-size: 24px;
+}
+
+.skills-overview-intro {
+    margin: 0 0 22px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
 .about-detail-card .about-card-label {
     margin: 0 0 8px;
     color: #0f766e;
@@ -599,6 +616,7 @@ section h2 {
 
 .about-detail-card .skills-list {
     display: grid;
+    justify-content: stretch;
     gap: 14px;
 }
 
