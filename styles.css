@@ -597,7 +597,11 @@ section h2 {
     font-size: 13px;
 }
 
-.about-detail-card .skills-list,
+.about-detail-card .skills-list {
+    display: grid;
+    gap: 14px;
+}
+
 .hobby-list {
     display: flex;
     justify-content: flex-start;
@@ -605,9 +609,54 @@ section h2 {
     gap: 8px;
 }
 
-.about-detail-card .skill-tag {
-    padding: 6px 10px;
+.skill-meter-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.skill-meter-score {
+    flex: 0 0 auto;
+    color: #0f766e;
     font-size: 12px;
+    font-weight: 700;
+}
+
+.skill-meter-track {
+    height: 9px;
+    overflow: hidden;
+    border: 1px solid #b8d7d9;
+    border-radius: 999px;
+    background: #f0fdfa;
+}
+
+.skill-meter-fill {
+    display: block;
+    width: 50%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #0f766e, #2dd4bf);
+    animation: fill-skill-meter 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+@keyframes fill-skill-meter {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-meter-fill {
+        animation: none;
+        transform: none;
+    }
 }
 
 .hobby-tag {
