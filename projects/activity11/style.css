@@ -1,66 +1,47 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f0f8ff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    padding: 20px;
+.picker-page {
+    width: min(700px, calc(100% - 32px));
 }
 
-h1 {
-    color: #333;
+.picker-card .activity-intro {
+    margin-bottom: 16px;
 }
 
-textarea {
-    width: 300px;
-    height: 150px;
-    padding: 10px;
-    font-size: 1em;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    resize: none;
+.picker-label {
+    margin-bottom: 8px;
 }
 
-.button-group {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-button {
-    padding: 10px 20px;
-    font-size: 1em;
-    background-color: #28a745;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #218838;
+.picker-card textarea {
+    min-height: 140px;
+    margin-bottom: 12px;
+    resize: vertical;
+    line-height: 1.55;
 }
 
 .clear-btn {
-    background-color: #dc3545;
+    background: #64748b;
 }
 
 .clear-btn:hover {
-    background-color: #c82333;
+    background: #475569;
 }
 
 #infoDisplay {
     margin-top: 20px;
-    font-size: 1.5em;
     color: #555;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 #nameDisplay {
     margin-top: 10px;
-    font-size: 4em;
-    color: #28a745;
-    font-weight: bold;
+    color: #145c58;
+    font-size: clamp(26px, 6vw, 40px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .picker-card .button-group button {
+        flex: 1;
+    }
 }

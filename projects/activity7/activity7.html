@@ -1,25 +1,40 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Activity 7</title>
+    <link rel="stylesheet" href="../activity-base.css">
+    <link rel="stylesheet" href="style.css">
     <script src="script.js"></script>
   </head>
   <body>
-
-    
-    <h2>Arithmetic Operations</h2>
-    <form id="sumform">
-      <label for="num1">Enter first number:</label>
-      <input type="text" id="num1" name="num1" /><br /><br />
-      <label for="num2">Enter second number:</label>
-      <input type="text" id="num2" name="num2" /><br /><br />
-      <button type="button" onclick="calculate()">Calculate</button>
-      <button type="reset" onclick="clearFields()">Clear</button>
-    </form>
-    <p id="sum"></p>
-    <p id="difference"></p>
-    <p id="product"></p>
-    <p id="quotient"></p>
-    <p id="remainder"></p>
+    <main class="activity-page">
+      <h1>Arithmetic Operations</h1>
+      <p class="activity-intro">Enter two numbers to see their sum, difference, product, quotient, and remainder.</p>
+      <section class="calculator-card">
+        <form id="sumform" class="calculator-form">
+          <div class="calculator-fields">
+            <label for="num1">First number
+              <input type="text" id="num1" name="num1" inputmode="decimal" />
+            </label>
+            <label for="num2">Second number
+              <input type="text" id="num2" name="num2" inputmode="decimal" />
+            </label>
+          </div>
+          <div class="calculator-actions">
+            <button type="button" onclick="calculate()">Calculate</button>
+            <button type="reset" onclick="clearFields()">Clear</button>
+          </div>
+        </form>
+        <div class="calculator-results" aria-live="polite">
+          <p id="sum"></p>
+          <p id="difference"></p>
+          <p id="product"></p>
+          <p id="quotient"></p>
+          <p id="remainder"></p>
+        </div>
+      </section>
+    </main>
   </body>
 </html>

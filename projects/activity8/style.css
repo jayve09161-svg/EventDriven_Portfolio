@@ -1,34 +1,91 @@
-body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            margin: 20px;
-        }
-        .row {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .left, .center, .right {
-            flex: 1;
-            min-width: 260px;
-            background-color: #ffffff;
-            border: 5px solid #000000;
-            border-radius: 6px;
-            padding: 15px;
-        }
-        h2 {
-            margin-top: 0;
-            color: #1a4d8f;
-        }
-        td {
-            padding: 5px;
-        }
-        button {
-            padding: 6px 14px;
-            margin-right: 5px;
-            cursor: pointer;
-            background-color: #1a4d8f;
-        }
-        p {
-            line-height: 1.6;
-        }
+.activity-page {
+    width: min(1200px, calc(100% - 32px));
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.left,
+.center,
+.right {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #d8dee4;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.row h2 {
+    margin: 0 0 18px;
+    color: #145c58;
+    font-size: 19px;
+}
+
+.row form,
+.row table {
+    width: 100%;
+}
+
+.row table {
+    border-collapse: collapse;
+}
+
+.row td {
+    display: block;
+    padding: 0 0 12px;
+}
+
+.row label {
+    display: block;
+    margin-bottom: 6px;
+    color: #444;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.row td:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.row td:last-child button {
+    flex: 1;
+}
+
+.loop-output {
+    max-height: 220px;
+    margin: 16px 0 0;
+    overflow: auto;
+    color: #444;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.loop-output:empty {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    .row {
+        grid-template-columns: 1fr;
+    }
+
+    .left,
+    .center,
+    .right {
+        padding: 16px;
+    }
+}

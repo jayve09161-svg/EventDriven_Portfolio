@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Activity 8 - Loops</title>
+    <link rel="stylesheet" href="../activity-base.css">
     <script src = "ScriptLoop.js"></script>
-    <link rel ="Stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="row">
+    <main class="activity-page">
+        <h1>Loop Playground</h1>
+        <p class="activity-intro">Compare how for, while, and do-while loops repeat your text.</p>
+        <div class="row">
 
         <!-- FOR LOOP -->
         <div class="left">
@@ -31,7 +35,7 @@
                     </tr>
                 </table>
             </form>
-            <p id="output1"></p>
+            <p class="loop-output" id="output1" aria-live="polite"></p>
         </div>
 
         <!-- WHILE LOOP -->
@@ -55,7 +59,7 @@
                     </tr>
                 </table>
             </form>
-            <p id="output2"></p>
+            <p class="loop-output" id="output2" aria-live="polite"></p>
         </div>
 
         <!-- DO WHILE LOOP -->
@@ -79,10 +83,11 @@
                     </tr>
                 </table>
             </form>
-            <p id="output3"></p>
+            <p class="loop-output" id="output3" aria-live="polite"></p>
         </div>
 
-    </div>
+        </div>
+    </main>
 
     <script src="scriptLoop.js"></script>
 </body>

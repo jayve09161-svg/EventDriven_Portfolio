@@ -1,0 +1,67 @@
+.activity-page {
+    width: min(920px, calc(100% - 32px));
+}
+
+.calculator-card {
+    padding: 20px;
+    border: 1px solid #d8dee4;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.calculator-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.calculator-fields label {
+    display: block;
+    color: #444;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.calculator-fields input {
+    margin-top: 8px;
+}
+
+.calculator-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.calculator-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.calculator-results p {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #e0e5e9;
+    border-radius: 6px;
+    background: #f8fafb;
+    color: #444;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.calculator-results p:empty {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .calculator-fields,
+    .calculator-results {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-actions button {
+        flex: 1;
+    }
+}

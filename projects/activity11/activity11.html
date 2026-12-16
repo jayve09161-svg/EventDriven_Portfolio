@@ -2,23 +2,28 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Activity 11 - Array Random Name Picker</title>
+        <link rel="stylesheet" href="../activity-base.css">
         <link rel="stylesheet" href="style.css">
         <script src="script.js" defer></script>
 
 
     </head>
     <body>
-        <h1>Random Name Picker</h1>
-
-        <textarea id="namesInput" placeholder="Enter names separated by commas or new lines..."></textarea>
-
-        <div class="button-group">
-            <button onclick="pickRandomName()">Pick a Name</button>
-            <button class="clear-btn" onclick="clearNames()">Clear</button>
-        </div>
-
-        <div id="infoDisplay"></div>
-        <div id="nameDisplay"></div>
+        <main class="activity-page picker-page">
+            <section class="activity-card picker-card">
+                <h1>Random Name Picker</h1>
+                <p class="activity-intro">Add names below and let chance choose one for you.</p>
+                <label class="picker-label" for="namesInput">Your names</label>
+                <textarea id="namesInput" placeholder="Enter names separated by commas or new lines..."></textarea>
+                <div class="button-group">
+                    <button type="button" onclick="pickRandomName()">Pick a name</button>
+                    <button class="clear-btn" type="button" onclick="clearNames()">Clear</button>
+                </div>
+                <div id="infoDisplay" aria-live="polite"></div>
+                <div id="nameDisplay" aria-live="polite"></div>
+            </section>
+        </main>
     </body>
 </html>

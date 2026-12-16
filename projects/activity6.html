@@ -1,7 +1,10 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 6 | JavaScript Prompt</title>
+    <link rel="stylesheet" href="activity-base.css">
     <script>
       function myFunction() {
         let txt;
@@ -21,12 +24,17 @@
   </head>
 
   <body>
-    <h2>JavaScript Prompt</h2>
-    <button onclick="myFunction()">Click here!</button>
-    <button onclick="mySecondFunction()">Click here!</button>
-
-    <p style="color: blue ; font-weight: bold;" id="demo">????</p>
-    <p style="color: red;" id="mine">????</p>
-    <!-- display output here -->
+    <main class="activity-page">
+      <section class="activity-card">
+        <h1>JavaScript Prompt</h1>
+        <p class="activity-intro">Try the prompt, then reveal the second message.</p>
+        <div class="button-group">
+          <button type="button" onclick="myFunction()">Enter your name</button>
+          <button class="secondary-button" type="button" onclick="mySecondFunction()">Show another message</button>
+        </div>
+        <p class="activity-output" id="demo" aria-live="polite">Your greeting will appear here.</p>
+        <p class="activity-output" id="mine" aria-live="polite">Your second message will appear here.</p>
+      </section>
+    </main>
   </body>
 </html>
